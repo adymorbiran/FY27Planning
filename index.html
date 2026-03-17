@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FY27 Strategy &amp; Goals — The Garage</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --text-primary: #f0f2f8;
+  --text-secondary: #8b92a8;
+  --text-muted: #5a6178;
+  --teal: #00d4aa;
+  --teal-dim: rgba(0,212,170,0.15);
+  --teal-glow: rgba(0,212,170,0.3);
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,0.15);
+  --purple-glow: rgba(168,85,247,0.3);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.15);
+  --amber-glow: rgba(245,158,11,0.3);
+  --gradient-teal: linear-gradient(135deg, #00d4aa, #00b4d8);
+  --gradient-purple: linear-gradient(135deg, #a855f7, #6366f1);
+  --gradient-amber: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.reveal { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+.reveal .slides { text-align: left; }
+.reveal .slides section { padding: 24px 44px; box-sizing: border-box; height: 100%; overflow: hidden; }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Inter', sans-serif; font-weight: 700; text-transform: none; letter-spacing: -0.02em; }
+.reveal h1 { font-size: 1.8em; line-height: 1.1; }
+.reveal h2 { font-size: 1.05em; line-height: 1.2; margin-bottom: 0.2em; }
+.reveal h3 { font-size: 0.6em; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.5em; }
+.reveal p, .reveal li { font-size: 0.52em; line-height: 1.5; color: var(--text-secondary); font-weight: 400; }
+.reveal ul { list-style: none; padding-left: 0; margin: 0; }
+.reveal ul li { position: relative; padding-left: 1.1em; margin-bottom: 0.25em; }
+.reveal ul li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 5px; height: 5px; border-radius: 50%; }
+.reveal section { background: var(--bg-primary) !important; }
+
+/* Category Badges */
+.category-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.4em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 20px; margin-bottom: 8px;
+}
+.category-badge svg { width: 16px; height: 16px; }
+.cat-garage { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,212,170,0.25); }
+.cat-garage li::before { background: var(--teal); }
+.cat-programs { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(168,85,247,0.25); }
+.cat-programs li::before { background: var(--purple); }
+.cat-ideas { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+.cat-ideas li::before { background: var(--amber); }
+
+/* Accent underlines */
+.accent-teal { background: var(--gradient-teal); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.accent-purple { background: var(--gradient-purple); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.accent-amber { background: var(--gradient-amber); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* Cards / grid */
+.card-grid { display: grid; gap: 10px; margin-top: 10px; }
+.card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+.card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.card-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card {
+  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 12px 16px; transition: background 0.2s;
+}
+.card:hover { background: var(--bg-card-hover); }
+.card h4 { font-size: 0.52em; font-weight: 600; color: var(--text-primary); margin: 0 0 5px 0; }
+.card p, .card li { font-size: 0.44em; }
+.card-icon { margin-bottom: 6px; }
+
+/* Metric pills */
+.metrics-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.metric-pill {
+  background: var(--bg-card); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; padding: 6px 10px; flex: 1; min-width: 120px;
+}
+.metric-pill .label { font-size: 0.36em; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 2px; }
+.metric-pill .value { font-size: 0.4em; color: var(--text-primary); font-weight: 500; }
+
+/* Pipeline / flow */
+.flow-pipeline { display: flex; align-items: center; gap: 0; margin: 20px 0; }
+.flow-step {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 14px 12px; flex: 1; text-align: center; position: relative;
+}
+.flow-step .step-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.flow-step .step-label { font-size: 0.46em; font-weight: 600; color: var(--text-primary); }
+.flow-step .step-desc { font-size: 0.38em; color: var(--text-secondary); line-height: 1.4; }
+.flow-arrow { color: var(--text-muted); font-size: 0.7em; flex-shrink: 0; margin: 0 -4px; }
+
+/* Roadblocks */
+.roadblocks { background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15); border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
+.roadblocks h4 { font-size: 0.46em; color: #f87171; margin: 0 0 4px 0; font-weight: 600; }
+.roadblocks li { font-size: 0.4em; color: #fca5a5; padding-left: 1.1em; }
+.roadblocks li::before { background: #f87171 !important; }
+
+/* Section sub-headers */
+.section-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.4em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  margin: 8px 0 4px 0; padding: 0;
+}
+.section-label.teal { color: var(--teal); }
+.section-label.purple { color: var(--purple); }
+.section-label.amber { color: var(--amber); }
+.section-label::before {
+  content: ''; display: inline-block; width: 16px; height: 2px; border-radius: 1px;
+}
+.section-label.teal::before { background: var(--teal); }
+.section-label.purple::before { background: var(--purple); }
+.section-label.amber::before { background: var(--amber); }
+
+/* Title slide */
+.title-slide { text-align: center !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+.title-slide h1 { font-size: 2.2em; font-weight: 800; margin-bottom: 0.1em; }
+.title-slide .subtitle { font-size: 0.65em; color: var(--text-secondary); font-weight: 300; margin-bottom: 2em; }
+.title-slide .meta { font-size: 0.5em; color: var(--text-muted); }
+.title-slide .meta span { margin: 0 16px; }
+
+/* Divider slides */
+.divider-slide { text-align: center !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+.divider-slide h2 { font-size: 1.6em; margin-bottom: 0.2em; }
+.divider-slide h3 { font-size: 0.65em; }
+
+/* SVG containers */
+.svg-container { display: flex; justify-content: center; margin: 12px 0; }
+.svg-container svg { max-width: 100%; height: auto; }
+
+/* Two-column layout */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.two-col-60-40 { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; }
+
+/* Message house */
+.message-house { max-width: 620px; margin: 8px auto; }
+
+/* Highlight box */
+.highlight-box {
+  border-radius: 8px; padding: 10px 14px; margin: 6px 0;
+}
+.highlight-box.teal { background: var(--teal-dim); border-left: 3px solid var(--teal); }
+.highlight-box.purple { background: var(--purple-dim); border-left: 3px solid var(--purple); }
+.highlight-box.amber { background: var(--amber-dim); border-left: 3px solid var(--amber); }
+.highlight-box p { font-size: 0.46em; color: var(--text-primary); margin: 0; }
+
+/* Slide number styling */
+.reveal .slide-number { font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text-muted); }
+
+/* Progress bar */
+.reveal .progress { height: 3px; }
+.reveal .progress span { background: var(--gradient-teal); }
+
+/* Overrides for Reveal */
+.reveal .slides section .fragment.visible { opacity: 1; }
+.reveal blockquote { background: none; border: none; box-shadow: none; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .card-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+  .two-col, .two-col-60-40 { grid-template-columns: 1fr; }
+}
+
+/* Garage logo footer on every slide */
+.reveal .slides section::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  width: 100px;
+  height: 25px;
+  background-image: url('data:image/png;base64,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');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1000;
+}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- TITLE SLIDE                                                   -->
+<!-- ============================================================ -->
+<section class="title-slide">
+  <div>
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" style="margin-bottom:24px;">
+      <rect width="64" height="64" rx="16" fill="url(#titleGrad)"/>
+      <path d="M20 44V28l12-8 12 8v16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M28 44v-8h8v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M20 32h24" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <defs><linearGradient id="titleGrad" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#00d4aa"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+    </svg>
+    <h1>FY27 Planning <span class="accent-teal">Discussion</span></h1>
+    <p class="subtitle">The Garage</p>
+    <p class="meta">
+      <span>📅 March 17, 2026</span>
+      <span>👤 Ady Mor-Biran</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER: GLOBAL GARAGE SITES                                  -->
+<!-- ============================================================ -->
+<section class="divider-slide">
+  <div>
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="margin-bottom:20px;">
+      <circle cx="40" cy="40" r="36" stroke="#00d4aa" stroke-width="2" fill="rgba(0,212,170,0.08)"/>
+      <circle cx="40" cy="40" r="20" stroke="#00d4aa" stroke-width="1.5" fill="rgba(0,212,170,0.05)" stroke-dasharray="4 3"/>
+      <circle cx="40" cy="26" r="4" fill="#00d4aa"/><circle cx="54" cy="40" r="4" fill="#00d4aa"/>
+      <circle cx="40" cy="54" r="4" fill="#00d4aa"/><circle cx="26" cy="40" r="4" fill="#00d4aa"/>
+      <circle cx="52" cy="28" r="2.5" fill="#00d4aa" opacity="0.6"/><circle cx="28" cy="52" r="2.5" fill="#00d4aa" opacity="0.6"/>
+      <line x1="40" y1="26" x2="54" y2="40" stroke="#00d4aa" stroke-width="1" opacity="0.3"/>
+      <line x1="54" y1="40" x2="40" y2="54" stroke="#00d4aa" stroke-width="1" opacity="0.3"/>
+      <line x1="40" y1="54" x2="26" y2="40" stroke="#00d4aa" stroke-width="1" opacity="0.3"/>
+      <line x1="26" y1="40" x2="40" y2="26" stroke="#00d4aa" stroke-width="1" opacity="0.3"/>
+    </svg>
+    <h2 class="accent-teal">Global Garage Sites</h2>
+    <h3>Outcomes 1 &amp; 2</h3>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1: EXPAND UNIQUE REACH WITH DEPTH                       -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-garage">
+    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>
+    Global Garage Sites &middot; Outcome 1
+  </span>
+  <h2>Scale Reach + Add Depth → <span class="accent-teal">Build Capability</span></h2>
+  <h3>Expand unique reach with depth — engineering-first</h3>
+
+  <div class="two-col">
+    <div>
+      <div class="highlight-box teal">
+        <p><strong>Objective:</strong> Increase unique reach across sites AND increase the depth layer — % of participants (especially engineers) who move from awareness → hands-on workflows → reuse.</p>
+      </div>
+
+      <!-- Depth Ladder SVG -->
+      <div class="section-label teal">What We Will Do (Strategy &amp; Tactics)</div>
+      <div class="svg-container">
+        <svg width="420" height="120" viewBox="0 0 420 120" fill="none">
+          <text x="210" y="10" text-anchor="middle" fill="#00d4aa" font-size="10" font-weight="700" font-family="Inter" letter-spacing="0.08em">DEPTH LADDER</text>
+          <!-- Step backgrounds -->
+          <rect x="0" y="18" width="95" height="90" rx="8" fill="rgba(0,212,170,0.08)" stroke="rgba(0,212,170,0.2)" stroke-width="1"/>
+          <rect x="108" y="18" width="95" height="90" rx="8" fill="rgba(0,212,170,0.12)" stroke="rgba(0,212,170,0.25)" stroke-width="1"/>
+          <rect x="216" y="18" width="95" height="90" rx="8" fill="rgba(0,212,170,0.16)" stroke="rgba(0,212,170,0.3)" stroke-width="1"/>
+          <rect x="324" y="18" width="95" height="90" rx="8" fill="rgba(0,212,170,0.22)" stroke="rgba(0,212,170,0.4)" stroke-width="1"/>
+          <!-- Icons -->
+          <text x="47" y="50" text-anchor="middle" font-size="16">🔍</text>
+          <text x="155" y="50" text-anchor="middle" font-size="16">🛠️</text>
+          <text x="263" y="50" text-anchor="middle" font-size="16">🏗️</text>
+          <text x="371" y="50" text-anchor="middle" font-size="16">🔄</text>
+          <!-- Labels -->
+          <text x="47" y="74" text-anchor="middle" fill="#00d4aa" font-size="11" font-weight="700" font-family="Inter">Discover</text>
+          <text x="155" y="74" text-anchor="middle" fill="#00d4aa" font-size="11" font-weight="700" font-family="Inter">Practice</text>
+          <text x="263" y="74" text-anchor="middle" fill="#00d4aa" font-size="11" font-weight="700" font-family="Inter">Build</text>
+          <text x="371" y="74" text-anchor="middle" fill="#00d4aa" font-size="11" font-weight="700" font-family="Inter">Share-back</text>
+          <!-- Sub-labels -->
+          <text x="47" y="90" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Awareness</text>
+          <text x="155" y="90" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Hands-on</text>
+          <text x="263" y="90" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Capability</text>
+          <text x="371" y="90" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Reuse</text>
+          <!-- Arrows -->
+          <path d="M98 48 L105 48" stroke="#00d4aa" stroke-width="2" marker-end="url(#arrowTeal)"/>
+          <path d="M206 48 L213 48" stroke="#00d4aa" stroke-width="2" marker-end="url(#arrowTeal)"/>
+          <path d="M314 48 L321 48" stroke="#00d4aa" stroke-width="2" marker-end="url(#arrowTeal)"/>
+          <defs><marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4aa"/></marker></defs>
+        </svg>
+      </div>
+
+      <div style="background:rgba(0,212,170,0.06); border:1px solid rgba(0,212,170,0.15); border-radius:8px; padding:10px 14px; margin-top:12px;">
+        <h4 style="font-size:0.46em; color:#00d4aa; margin:0 0 4px; font-weight:600;">🧪 Tactics</h4>
+        <ul style="list-style:none; margin:0; padding:0;">
+          <li style="font-size:0.4em; color:#5eead4; padding-left:1.1em; position:relative; margin-bottom:3px;"><span style="position:absolute;left:0;top:0.45em;width:5px;height:5px;background:#00d4aa;border-radius:50;display:inline-block;"></span>Use <strong style="color:#f0f2f8;">Intelligence Lab playbook</strong> as the "depth accelerator": curriculum levels, hands-on rhythms, tool exposure</li>
+          <li style="font-size:0.4em; color:#5eead4; padding-left:1.1em; position:relative;"><span style="position:absolute;left:0;top:0.45em;width:5px;height:5px;background:#00d4aa;border-radius:50;display:inline-block;"></span>Define "depth" in measurable terms: levels, repeat participation, reuse signals — consistently measurable across sites</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <!-- Funnel SVG -->
+      <div class="section-label teal">Measures of Success</div>
+      <div class="svg-container">
+        <svg width="220" height="140" viewBox="0 0 220 140" fill="none">
+          <path d="M15 5 H205 L175 50 H45 Z" fill="rgba(0,212,170,0.12)" stroke="#00d4aa" stroke-width="1"/>
+          <path d="M45 56 H175 L155 98 H65 Z" fill="rgba(0,212,170,0.2)" stroke="#00d4aa" stroke-width="1"/>
+          <path d="M65 104 H155 L140 138 H80 Z" fill="rgba(0,212,170,0.35)" stroke="#00d4aa" stroke-width="1"/>
+          <text x="110" y="34" text-anchor="middle" fill="#f0f2f8" font-size="14" font-weight="700" font-family="Inter">REACH</text>
+          <text x="110" y="83" text-anchor="middle" fill="#f0f2f8" font-size="14" font-weight="700" font-family="Inter">DEPTH</text>
+          <text x="110" y="127" text-anchor="middle" fill="#00d4aa" font-size="12" font-weight="700" font-family="Inter">ENGINEERING</text>
+        </svg>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-pill">
+          <div class="label">Reach</div>
+          <div class="value">% TAM engaged per site/region/global</div>
+        </div>
+        <div class="metric-pill">
+          <div class="label">Depth</div>
+          <div class="value">Repeat participation rate, level completion, skill lift</div>
+        </div>
+        <div class="metric-pill">
+          <div class="label">Engineering KPI</div>
+          <div class="value">Unique engineers served (explicit KPI)</div>
+        </div>
+      </div>
+
+      <div class="roadblocks">
+        <h4>⚠️ Roadblocks</h4>
+        <ul>
+          <li>Measuring "depth" consistently across sites</li>
+          <li>Attribution: Garage impact vs. other factors</li>
+          <li>Measurement overhead (time + tooling burden)</li>
+          <li>Garage team's own depth of engineering skills</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2: STANDARDIZE + LOCAL-TO-GLOBAL                        -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-garage">
+    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>
+    Global Garage Sites &middot; Outcome 2
+  </span>
+  <h2>Make Every Local Win <span class="accent-teal">Instantly Reusable</span> Globally</h2>
+  <h3>Standardize what matters + local-to-global leverage</h3>
+
+  <div class="highlight-box teal" style="margin:6px 0; padding:6px 14px;">
+    <p style="font-size:0.44em;"><strong>Objective:</strong> Increase reuse of proven motions and assets across sites while reducing overhead.</p>
+  </div>
+
+  <!-- Conveyor Belt SVG -->
+  <div class="section-label teal" style="margin:8px 0 4px;">What We Will Do (Strategy &amp; Tactics)</div>
+  <div class="svg-container" style="margin:4px 0;">
+    <svg width="820" height="130" viewBox="0 0 820 130" fill="none">
+      <!-- Stage 1: Local Experiment -->
+      <rect x="20" y="8" width="220" height="114" rx="10" fill="rgba(0,212,170,0.08)" stroke="rgba(0,212,170,0.2)" stroke-width="1"/>
+      <text x="44" y="36" fill="#00d4aa" font-size="13" font-weight="700" font-family="Inter">🧪 LOCAL EXPERIMENT</text>
+      <text x="44" y="58" fill="#8b92a8" font-size="10" font-family="Inter">Site-level innovation</text>
+      <text x="44" y="76" fill="#8b92a8" font-size="10" font-family="Inter">Proof of concept</text>
+      <text x="44" y="94" fill="#8b92a8" font-size="10" font-family="Inter">Local team ownership</text>
+      <!-- Arrow -->
+      <path d="M252 65 L288 65" stroke="#00d4aa" stroke-width="2.5" marker-end="url(#arrowT2)"/>
+      <!-- Stage 2: Standard Bundle -->
+      <rect x="300" y="8" width="220" height="114" rx="10" fill="rgba(0,212,170,0.16)" stroke="rgba(0,212,170,0.3)" stroke-width="1"/>
+      <text x="324" y="36" fill="#00d4aa" font-size="13" font-weight="700" font-family="Inter">📦 STANDARD BUNDLE</text>
+      <text x="324" y="58" fill="#8b92a8" font-size="10" font-family="Inter">1-pager · Runbook · Metrics</text>
+      <text x="324" y="76" fill="#8b92a8" font-size="10" font-family="Inter">Prompts · Agent configs</text>
+      <text x="324" y="94" fill="#8b92a8" font-size="10" font-family="Inter">Reusable asset package</text>
+      <!-- AI star on Standard Bundle -->
+      <polygon points="510,14 513,20 520,21 515,26 516,33 510,29.5 504,33 505,26 500,21 507,20" fill="#00d4aa" opacity="0.9"/>
+      <text x="510" y="44" text-anchor="middle" fill="#00d4aa" font-size="8" font-weight="600" font-family="Inter">AI</text>
+      <!-- Arrow -->
+      <path d="M532 65 L568 65" stroke="#00d4aa" stroke-width="2.5" marker-end="url(#arrowT2)"/>
+      <!-- Stage 3: Global Replication -->
+      <rect x="580" y="8" width="220" height="114" rx="10" fill="rgba(0,212,170,0.25)" stroke="rgba(0,212,170,0.4)" stroke-width="1"/>
+      <text x="604" y="36" fill="#00d4aa" font-size="13" font-weight="700" font-family="Inter">🌍 GLOBAL REPLICATION</text>
+      <text x="604" y="58" fill="#8b92a8" font-size="10" font-family="Inter">Multi-site adoption</text>
+      <text x="604" y="76" fill="#8b92a8" font-size="10" font-family="Inter">Scaled impact tracking</text>
+      <text x="604" y="94" fill="#8b92a8" font-size="10" font-family="Inter">Cross-site learning loops</text>
+      <!-- AI star on Global Replication -->
+      <polygon points="790,14 793,20 800,21 795,26 796,33 790,29.5 784,33 785,26 780,21 787,20" fill="#00d4aa" opacity="0.9"/>
+      <text x="790" y="44" text-anchor="middle" fill="#00d4aa" font-size="8" font-weight="600" font-family="Inter">AI</text>
+      <defs><marker id="arrowT2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#00d4aa"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="card-grid cols-3" style="margin-top:10px; gap:10px; align-items:stretch;">
+    <div class="card" style="padding:8px 10px; display:flex; flex-direction:column;">
+      <h4 style="color:#00d4aa; font-size:0.46em; margin:0 0 6px; min-height:1.4em; line-height:1.4;">🧑‍💼 Regional DRIs + Agentic GarageOps</h4>
+      <ul class="cat-garage" style="font-size:0.9em; margin:0;">
+        <li>Each major motion has a DRI owner</li>
+        <li>Packaging + publishing reuse assets</li>
+        <li>Agentic ops: intake, scheduling, follow-ups</li>
+        <li>KPI capture, dashboards &amp; nudges</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:8px 10px; display:flex; flex-direction:column;">
+      <h4 style="color:#00d4aa; font-size:0.46em; margin:0 0 6px; min-height:1.4em; line-height:1.4;">📊 Measures of Success</h4>
+      <ul class="cat-garage" style="font-size:0.9em; margin:0;">
+        <li>Reuse rate: assets adopted by ≥2 sites/qtr</li>
+        <li>Time-to-replicate across sites</li>
+        <li>% programs with DRI + bundle</li>
+        <li>Ops automation: agentic workflows executed</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:8px 10px; display:flex; flex-direction:column;">
+      <h4 style="color:#f87171; font-size:0.46em; margin:0 0 6px; min-height:1.4em; line-height:1.4;">⚠️ Roadblocks</h4>
+      <ul class="cat-garage" style="font-size:0.9em; margin:0;">
+        <li>Without DRIs, assets stay scattered</li>
+        <li>Over-standardization feels "HQ-driven"</li>
+        <li>Automation without shared standards fragments</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER: PROGRAMS & PLATFORMS                                  -->
+<!-- ============================================================ -->
+<section class="divider-slide">
+  <div>
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="margin-bottom:20px;">
+      <rect x="8" y="8" width="64" height="64" rx="16" stroke="#a855f7" stroke-width="2" fill="rgba(168,85,247,0.08)"/>
+      <rect x="20" y="24" width="16" height="16" rx="4" fill="rgba(168,85,247,0.25)" stroke="#a855f7" stroke-width="1.5"/>
+      <rect x="44" y="24" width="16" height="16" rx="4" fill="rgba(168,85,247,0.25)" stroke="#a855f7" stroke-width="1.5"/>
+      <rect x="20" y="44" width="16" height="16" rx="4" fill="rgba(168,85,247,0.25)" stroke="#a855f7" stroke-width="1.5"/>
+      <rect x="44" y="44" width="16" height="16" rx="4" fill="rgba(168,85,247,0.25)" stroke="#a855f7" stroke-width="1.5"/>
+      <line x1="36" y1="32" x2="44" y2="32" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+      <line x1="28" y1="40" x2="28" y2="44" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+      <line x1="52" y1="40" x2="52" y2="44" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+      <line x1="36" y1="52" x2="44" y2="52" stroke="#a855f7" stroke-width="1" opacity="0.5"/>
+    </svg>
+    <h2 class="accent-purple">Programs and Platforms</h2>
+    <h3>Global Programming &middot; Outcomes 1 &amp; 2</h3>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3: INNOVATION STUDIO WORKFLOW BACKBONE                  -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-programs">
+    <svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="3"/></svg>
+    Programs and Platforms: Global Programming &middot; Outcome 1
+  </span>
+  <h2>Innovation Studio: The <span class="accent-purple">Workflow Backbone</span></h2>
+
+  <div class="highlight-box purple" style="margin:2px 0; padding:6px 12px;">
+    <p style="font-size:0.42em;"><strong>Objective:</strong> Make hacking and AI enablement a repeatable engine that produces measurable outcomes in real work.</p>
+  </div>
+
+  <div class="section-label purple" style="margin:4px 0 2px;">What We Will Do (Strategy &amp; Tactics)</div>
+  <div class="svg-container" style="margin:2px 0;">
+    <svg width="780" height="115" viewBox="0 0 780 115" fill="none">
+      <text x="390" y="11" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter" letter-spacing="0.08em">INNOVATION STUDIO PIPELINE</text>
+      <!-- AI Enablement on-ramp -->
+      <rect x="10" y="18" width="200" height="22" rx="4" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.25)" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="110" y="33" text-anchor="middle" fill="#c084fc" font-size="8" font-weight="600" font-family="Inter">🎓 AI ENABLEMENT &amp; SKILLING ON-RAMP</text>
+      <path d="M210 30 L228 30 L228 60 L243 60" stroke="#c084fc" stroke-width="1.5" fill="none" stroke-dasharray="3 2" marker-end="url(#arrowPurp)"/>
+      <!-- Ribbon -->
+      <path d="M10 46 H118 L132 72 L118 98 H10 L24 72 Z" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <path d="M137 46 H245 L259 72 L245 98 H137 L151 72 Z" fill="rgba(168,85,247,0.14)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+      <path d="M264 46 H372 L386 72 L372 98 H264 L278 72 Z" fill="rgba(168,85,247,0.18)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+      <path d="M391 46 H499 L513 72 L499 98 H391 L405 72 Z" fill="rgba(168,85,247,0.22)" stroke="rgba(168,85,247,0.35)" stroke-width="1"/>
+      <path d="M518 46 H626 L640 72 L626 98 H518 L532 72 Z" fill="rgba(168,85,247,0.26)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+      <path d="M645 46 H753 L767 72 L753 98 H645 L659 72 Z" fill="rgba(168,85,247,0.32)" stroke="rgba(168,85,247,0.45)" stroke-width="1"/>
+      <text x="68" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">WORK</text>
+      <text x="68" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Real problems</text>
+      <text x="195" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">CREATE</text>
+      <text x="195" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">AI-guided</text>
+      <text x="322" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">REFINE</text>
+      <text x="322" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Iterate</text>
+      <text x="449" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">SUBMIT</text>
+      <text x="449" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Artifacts</text>
+      <text x="576" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">EVALUATE</text>
+      <text x="576" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Judging</text>
+      <text x="703" y="69" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">FOLLOW UP</text>
+      <text x="703" y="82" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">30/60/120d</text>
+      <!-- Sparkle stars -->
+      <polygon points="195,50 197,54 201,54 198,57 199,61 195,58 191,61 192,57 189,54 193,54" fill="#c084fc"/>
+      <polygon points="322,50 324,54 328,54 325,57 326,61 322,58 318,61 319,57 316,54 320,54" fill="#c084fc"/>
+      <defs><marker id="arrowPurp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c084fc"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="card-grid cols-3" style="margin-top:8px; gap:8px;">
+    <div class="card" style="padding:6px 10px;">
+      <h4 style="color:#a855f7; font-size:0.46em;">🤖 Features</h4>
+      <ul class="cat-programs" style="font-size:0.86em;">
+        <li>Business Value Finder — exec/sponsor routing</li>
+        <li>Create with AI — guided project onboarding</li>
+        <li>Context-grounded AI suggestions</li>
+        <li>Past project cloning/reuse</li>
+        <li>Pipeline tracking, reporting &amp; dashboards</li>
+      </ul>
+    </div>
+    <div class="roadblocks" style="margin:0; padding:6px 10px;">
+      <h4 style="font-size:0.46em;">⚠️ Roadblocks</h4>
+      <ul>
+        <li>Adoption inertia — teams default to familiar tools</li>
+        <li>Follow-through decay — post-hack drop-off</li>
+        <li>Data quality — need automated signals</li>
+        <li>Sponsor bandwidth — exec capacity limits</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:6px 10px;">
+      <h4 style="color:#a855f7; font-size:0.46em;">📊 Measures of Success</h4>
+      <ul class="cat-programs" style="font-size:0.86em;">
+        <li><strong style="color:#f0f2f8;">Adoption:</strong> % events on IS backbone</li>
+        <li><strong style="color:#f0f2f8;">Follow-through:</strong> % projects at 30/60/120d</li>
+        <li><strong style="color:#f0f2f8;">Match efficacy:</strong> sponsor → implementation</li>
+        <li><strong style="color:#f0f2f8;">Enablement:</strong> AI outputs → work artifacts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4: THOUGHT LEADERSHIP AT SCALE                          -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-programs">
+    <svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="3"/></svg>
+    Programs and Platforms: Global Programming &middot; Outcome 2
+  </span>
+  <h2>One Narrative, Many Proof Points — <span class="accent-purple">Storytelling at Scale</span></h2>
+
+  <div class="highlight-box purple" style="margin:2px 0; padding:6px 12px;">
+    <p style="font-size:0.42em;"><strong>Objective:</strong> Increase perceived credibility and clarity internally and externally by pairing a consistent narrative with measurable outcomes.</p>
+  </div>
+
+  <div class="section-label purple" style="margin:4px 0 2px;">What We Will Do (Strategy &amp; Tactics)</div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start;">
+    <!-- Left: Message House SVG -->
+    <div>
+      <svg width="420" height="240" viewBox="0 0 420 240" fill="none" style="width:100%;height:auto;">
+        <!-- Roof -->
+        <path d="M30 75 L210 10 L390 75 Z" fill="rgba(168,85,247,0.15)" stroke="#a855f7" stroke-width="1.5"/>
+        <text x="210" y="50" text-anchor="middle" fill="#f0f2f8" font-size="11" font-weight="700" font-family="Inter">Garage as Strategic Innovation</text>
+        <text x="210" y="66" text-anchor="middle" fill="#a855f7" font-size="9" font-weight="600" font-family="Inter">Engine for the AI Era</text>
+        <!-- Pillars -->
+        <rect x="45" y="82" width="100" height="105" rx="5" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+        <rect x="160" y="82" width="100" height="105" rx="5" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+        <rect x="275" y="82" width="100" height="105" rx="5" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+        <!-- Pillar icons -->
+        <text x="95" y="107" text-anchor="middle" font-size="16">📈</text>
+        <text x="210" y="107" text-anchor="middle" font-size="16">💡</text>
+        <text x="325" y="107" text-anchor="middle" font-size="16">🔧</text>
+        <!-- Pillar labels -->
+        <text x="95" y="126" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">Reach + Depth</text>
+        <text x="95" y="140" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Scale with substance</text>
+        <text x="95" y="152" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Engineering capability</text>
+        <text x="95" y="168" text-anchor="middle" fill="#5a6178" font-size="7" font-family="Inter">Unique reach · Depth signals</text>
+        <text x="210" y="126" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">Impact</text>
+        <text x="210" y="140" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Measurable outcomes</text>
+        <text x="210" y="152" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Data-backed proof</text>
+        <text x="210" y="168" text-anchor="middle" fill="#5a6178" font-size="7" font-family="Inter">Follow-through · Value</text>
+        <text x="325" y="126" text-anchor="middle" fill="#a855f7" font-size="10" font-weight="700" font-family="Inter">Ecosystem</text>
+        <text x="325" y="140" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Platform + tooling</text>
+        <text x="325" y="152" text-anchor="middle" fill="#8b92a8" font-size="8" font-family="Inter">Innovation Studio</text>
+        <text x="325" y="168" text-anchor="middle" fill="#5a6178" font-size="7" font-family="Inter">Adoption · Reuse</text>
+        <!-- Foundation -->
+        <rect x="30" y="196" width="360" height="34" rx="5" fill="rgba(168,85,247,0.08)" stroke="rgba(168,85,247,0.25)" stroke-width="1"/>
+        <text x="210" y="213" text-anchor="middle" fill="#f0f2f8" font-size="9" font-weight="600" font-family="Inter">📐 Foundation: Metrics + Proof</text>
+        <text x="210" y="226" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Consistent measurement · Repeatable talk track · Data-backed storytelling</text>
+      </svg>
+    </div>
+
+    <!-- Right: Tactics + Measures + Roadblocks -->
+    <div>
+      <div class="card" style="padding:6px 10px; margin-bottom:6px;">
+        <h4 style="color:#a855f7; font-size:0.46em;">🎬 Amplification Tactics</h4>
+        <ul class="cat-programs" style="font-size:0.86em;">
+          <li>1 core story + 3 proof pillars + repeatable talk track</li>
+          <li>Short video formats &amp; curated highlights</li>
+          <li>Multi-platform distribution (internal + external)</li>
+          <li>Data-backed proof as backbone (reach, depth, impact)</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:6px 10px; margin-bottom:6px;">
+        <h4 style="color:#a855f7; font-size:0.46em;">📊 Measures of Success</h4>
+        <ul class="cat-programs" style="font-size:0.86em;">
+          <li><strong style="color:#f0f2f8;">Reach:</strong> narrative asset views, shares, attendance lift</li>
+          <li><strong style="color:#f0f2f8;">Reuse:</strong> message asset adoption by sites</li>
+          <li><strong style="color:#f0f2f8;">Pull-through:</strong> exec briefings &amp; sponsorship asks</li>
+        </ul>
+      </div>
+
+      <div class="roadblocks" style="margin:0; padding:6px 10px;">
+        <h4 style="font-size:0.46em;">⚠️ Roadblocks</h4>
+        <ul>
+          <li>Narrative fatigue — "yet another deck" unless proof is compelling</li>
+          <li>Inconsistent messaging — sites adapt story without fidelity</li>
+          <li>Attribution — hard to link narrative reach to behavior change</li>
+          <li>Exec attention scarcity — competing for leadership mindshare</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- DIVIDER: NEW IDEAS                                            -->
+<!-- ============================================================ -->
+<section class="divider-slide">
+  <div>
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="margin-bottom:20px;">
+      <circle cx="40" cy="36" r="20" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,0.08)"/>
+      <path d="M32 56 H48 V62 C48 64 46 66 44 66 H36 C34 66 32 64 32 62 Z" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.5"/>
+      <line x1="34" y1="58" x2="46" y2="58" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+      <line x1="34" y1="62" x2="46" y2="62" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
+      <path d="M40 16 V12" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M54 22 L57 19" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M26 22 L23 19" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M58 36 H62" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 36 H22" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h2 class="accent-amber">New Ideas</h2>
+    <h3>Three Strategic Proposals for FY27</h3>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5: FRONTIER SANDBOX + SIGNAL ENGINE                     -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-ideas">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2l2 4 4.5.7-3.3 3.1.8 4.5L8 12.2 3.9 14.3l.8-4.5L1.5 6.7 6 6z"/></svg>
+    New Ideas &middot; Idea 1
+  </span>
+  <h2>Frontier Sandbox + <span class="accent-amber">Signal Engine</span></h2>
+  <h3>Make safe frontier experimentation a first-class capability — convert learnings into product advantage</h3>
+
+  <!-- Pipeline SVG -->
+  <div class="section-label amber">What We Will Do (Strategy &amp; Tactics)</div>
+  <div class="svg-container">
+    <svg width="720" height="120" viewBox="0 0 720 120" fill="none">
+      <!-- Shield -->
+      <rect x="10" y="10" width="150" height="100" rx="12" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.25)" stroke-width="1.5"/>
+      <text x="85" y="46" text-anchor="middle" font-size="24">🛡️</text>
+      <text x="85" y="70" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" font-family="Inter">SAFE ACCESS</text>
+      <text x="85" y="86" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Controlled environment</text>
+      <text x="85" y="98" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Corp-compliant sandbox</text>
+      <!-- Arrow -->
+      <path d="M168 60 L188 60" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmb)"/>
+      <!-- Beaker -->
+      <rect x="196" y="10" width="150" height="100" rx="12" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.3)" stroke-width="1.5"/>
+      <text x="271" y="46" text-anchor="middle" font-size="24">🧪</text>
+      <text x="271" y="70" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" font-family="Inter">EXPERIMENT</text>
+      <text x="271" y="86" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Frontier tools testing</text>
+      <text x="271" y="98" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Physical + remote labs</text>
+      <!-- Arrow -->
+      <path d="M354 60 L374 60" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmb)"/>
+      <!-- Graph -->
+      <rect x="382" y="10" width="150" height="100" rx="12" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/>
+      <text x="457" y="46" text-anchor="middle" font-size="24">📊</text>
+      <text x="457" y="70" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" font-family="Inter">CAPTURE SIGNALS</text>
+      <text x="457" y="86" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Tool trend radar</text>
+      <text x="457" y="98" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">User insights &amp; recs</text>
+      <!-- Arrow -->
+      <path d="M540 60 L560 60" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmb)"/>
+      <!-- Product -->
+      <rect x="568" y="10" width="150" height="100" rx="12" fill="rgba(245,158,11,0.25)" stroke="rgba(245,158,11,0.45)" stroke-width="1.5"/>
+      <text x="643" y="46" text-anchor="middle" font-size="24">🚀</text>
+      <text x="643" y="70" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" font-family="Inter">PRODUCT IMPACT</text>
+      <text x="643" y="86" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Quarterly exec brief</text>
+      <text x="643" y="98" text-anchor="middle" fill="#8b92a8" font-size="9" font-family="Inter">Actionable improvements</text>
+      <defs><marker id="arrowAmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="card-grid cols-2" style="margin-top:12px;">
+    <div class="card">
+      <h4 style="color:#f59e0b;">🔬 Why This Is Strategic</h4>
+      <ul class="cat-ideas">
+        <li><strong style="color:#f0f2f8;">Safe experimentation</strong> when corp constraints block access to frontier tools</li>
+        <li><strong style="color:#f0f2f8;">Remote vision</strong> expands reach beyond physical sites</li>
+        <li><strong style="color:#f0f2f8;">Signal capture</strong> feeds product and process improvements company-wide</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="color:#f59e0b;">🎯 What We Deliver</h4>
+      <ul class="cat-ideas">
+        <li>Standard lab blueprint + operating rhythm</li>
+        <li>Signal pipeline: tool trend radar → user insights → recommendations</li>
+        <li>Quarterly exec signal brief</li>
+      </ul>
+      <div class="section-label amber">Measures of Success</div>
+      <div class="metrics-row" style="margin-top:12px;">
+        <div class="metric-pill"><div class="label">Adoption</div><div class="value"># orgs/teams, repeat participants</div></div>
+        <div class="metric-pill"><div class="label">Signal</div><div class="value"># actionable insights acted upon</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6: VALIDATION AS A SERVICE                              -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-ideas">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2l2 4 4.5.7-3.3 3.1.8 4.5L8 12.2 3.9 14.3l.8-4.5L1.5 6.7 6 6z"/></svg>
+    New Ideas &middot; Idea 2
+  </span>
+  <h2>Validation <span class="accent-amber">as a Service</span></h2>
+
+  <div class="highlight-box amber" style="margin:4px 0 8px; padding:6px 14px;">
+    <p style="font-size:0.44em;"><strong>Why it's strategic:</strong> Builds value beyond hackathon winners. Moves the Garage toward a full innovation-management system.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:55fr 45fr; gap:20px; align-items:start;">
+    <div>
+      <div class="section-label amber" style="margin:4px 0 6px;">What We Will Do (Strategy &amp; Tactics)</div>
+      <svg width="480" height="340" viewBox="0 0 480 340" fill="none">
+        <path d="M30 10 H450 L405 80 H75 Z" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.2)" stroke-width="1"/>
+        <text x="240" y="40" text-anchor="middle" fill="#f0f2f8" font-size="16" font-weight="600" font-family="Inter">ALL IDEAS SUBMITTED</text>
+        <text x="240" y="62" text-anchor="middle" fill="#8b92a8" font-size="11" font-family="Inter">Hacks · Organic innovation</text>
+        <path d="M75 94 H405 L370 162 H110 Z" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.25)" stroke-width="1"/>
+        <text x="240" y="124" text-anchor="middle" fill="#f0f2f8" font-size="16" font-weight="600" font-family="Inter">VALIDATION SPRINT</text>
+        <text x="240" y="146" text-anchor="middle" fill="#8b92a8" font-size="11" font-family="Inter">2-4 weeks · Rubric · Review</text>
+        <path d="M110 176 H370 L340 242 H140 Z" fill="rgba(245,158,11,0.22)" stroke="rgba(245,158,11,0.35)" stroke-width="1"/>
+        <text x="240" y="204" text-anchor="middle" fill="#f0f2f8" font-size="16" font-weight="600" font-family="Inter">SPONSOR MATCHING</text>
+        <text x="240" y="226" text-anchor="middle" fill="#8b92a8" font-size="11" font-family="Inter">Executive routing</text>
+        <path d="M140 256 H340 L310 322 H170 Z" fill="rgba(245,158,11,0.32)" stroke="rgba(245,158,11,0.45)" stroke-width="1"/>
+        <text x="240" y="284" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="700" font-family="Inter">IMPACT</text>
+        <text x="240" y="306" text-anchor="middle" fill="#8b92a8" font-size="11" font-family="Inter">30/60/120 day follow-up</text>
+        <text x="16" y="180" fill="#f59e0b" font-size="10" font-weight="600" font-family="Inter" transform="rotate(-90,16,180)" text-anchor="middle">GARAGE SERVICE</text>
+      </svg>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:12px; padding-top:8px;">
+      <div class="card" style="padding:10px 14px;">
+        <h4 style="color:#f59e0b; font-size:0.5em;">🔄 Service Model</h4>
+        <ul class="cat-ideas" style="font-size:0.95em;">
+          <li><strong style="color:#f0f2f8;">Validation Sprint (2–4 wks):</strong> rubric, prototype review, sponsor mapping</li>
+          <li><strong style="color:#f0f2f8;">Impact Follow-through:</strong> 30/60/120 day checkpoints</li>
+        </ul>
+      </div>
+
+      <div class="card" style="padding:10px 14px;">
+        <h4 style="color:#f59e0b; font-size:0.5em;">📊 Measures of Success</h4>
+        <ul class="cat-ideas" style="font-size:0.95em;">
+          <li>% projects with follow-up data</li>
+          <li>Sponsor conversion rate</li>
+          <li>Implementation rate &amp; time-to-impact</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box amber" style="padding:10px 14px;">
+        <p style="font-size:0.44em;">🔮 <strong>Evolution:</strong> Innovation Studio becomes a full <strong>innovation-management system</strong> — continuous intake, validation, routing &amp; impact measurement — including the <a href="C:\Users\admorbir\OneDrive - Microsoft\WorkDocuments\GARAGE\IL_Garage\IntrapreneurshipPrograms\LLandVentures2024\Ventures\Ventures - Progress Navigator.xlsx" style="color:#f59e0b; text-decoration:underline;">Validation Navigator</a> for structured progress tracking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7: GARAGE AGENT FACTORY OFFERING                        -->
+<!-- ============================================================ -->
+<section>
+  <span class="category-badge cat-ideas">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2l2 4 4.5.7-3.3 3.1.8 4.5L8 12.2 3.9 14.3l.8-4.5L1.5 6.7 6 6z"/></svg>
+    New Ideas &middot; Idea 3
+  </span>
+  <h2>Garage Agent Factory <span class="accent-amber">Offering</span></h2>
+
+  <div class="highlight-box amber" style="margin:2px 0; padding:6px 12px;">
+    <p style="font-size:0.42em;">A Garage-led motion enabling employees to create repeatable, role-based agents/workflows (engineering, ops, HR, comms), treat them as reusable assets, and drive adoption.</p>
+  </div>
+
+  <div class="highlight-box amber" style="margin:2px 0; padding:6px 12px;">
+    <p style="font-size:0.42em;"><strong>Why now:</strong> Massive momentum around agent-building platforms. Agents are already transforming business operations — reducing cycle times, automating manual workflows, and unlocking productivity at scale. The Garage already spans agent creation and enablement — this formalizes it into a scalable offering with measurable business impact.</p>
+  </div>
+
+  <div class="section-label amber" style="margin:4px 0 2px;">What We Will Do (Strategy &amp; Tactics)</div>
+  <div class="svg-container" style="margin:2px 0;">
+    <svg width="780" height="110" viewBox="0 0 780 110" fill="none">
+      <rect x="0" y="0" width="780" height="110" rx="12" fill="rgba(245,158,11,0.03)" stroke="rgba(245,158,11,0.1)" stroke-width="1" stroke-dasharray="4 3"/>
+      <rect x="14" y="12" width="110" height="86" rx="8" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.2)" stroke-width="1"/>
+      <text x="69" y="38" text-anchor="middle" font-size="18">🎓</text>
+      <text x="69" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">ENABLE</text>
+      <text x="69" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Skilling &amp; training</text>
+      <text x="69" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Agent-building 101</text>
+      <path d="M130 55 L144 55" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowF2)"/>
+
+      <rect x="150" y="12" width="110" height="86" rx="8" fill="rgba(245,158,11,0.11)" stroke="rgba(245,158,11,0.25)" stroke-width="1"/>
+      <text x="205" y="38" text-anchor="middle" font-size="18">🗺️</text>
+      <text x="205" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">MAP NEEDS</text>
+      <text x="205" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Role-based use cases</text>
+      <text x="205" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Workflow gap analysis</text>
+      <path d="M266 55 L280 55" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowF2)"/>
+
+      <rect x="286" y="12" width="110" height="86" rx="8" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+      <text x="341" y="38" text-anchor="middle" font-size="18">🏗️</text>
+      <text x="341" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">BUILD</text>
+      <text x="341" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Agent creation</text>
+      <text x="341" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Guardrails &amp; eval</text>
+      <path d="M402 55 L416 55" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowF2)"/>
+
+      <rect x="422" y="12" width="110" height="86" rx="8" fill="rgba(245,158,11,0.2)" stroke="rgba(245,158,11,0.35)" stroke-width="1"/>
+      <text x="477" y="38" text-anchor="middle" font-size="18">📢</text>
+      <text x="477" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">PUBLISH</text>
+      <text x="477" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Catalog &amp; exposure</text>
+      <text x="477" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Adoption kits</text>
+      <path d="M538 55 L552 55" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowF2)"/>
+
+      <rect x="558" y="12" width="100" height="86" rx="8" fill="rgba(245,158,11,0.25)" stroke="rgba(245,158,11,0.4)" stroke-width="1"/>
+      <text x="608" y="38" text-anchor="middle" font-size="18">🚀</text>
+      <text x="608" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">ADOPT</text>
+      <text x="608" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Org rollout</text>
+      <text x="608" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Drive usage</text>
+      <path d="M664 55 L678 55" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrowF2)"/>
+
+      <rect x="684" y="12" width="84" height="86" rx="8" fill="rgba(245,158,11,0.3)" stroke="rgba(245,158,11,0.45)" stroke-width="1"/>
+      <text x="726" y="38" text-anchor="middle" font-size="18">🔄</text>
+      <text x="726" y="56" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700" font-family="Inter">ITERATE</text>
+      <text x="726" y="68" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Feedback</text>
+      <text x="726" y="80" text-anchor="middle" fill="#8b92a8" font-size="7" font-family="Inter">Improve</text>
+
+      <defs><marker id="arrowF2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="card-grid cols-2" style="margin-top:6px; gap:8px;">
+    <div class="card" style="padding:6px 10px;">
+      <h4 style="color:#f59e0b; font-size:0.46em;">📦 What We Deliver</h4>
+      <ul class="cat-ideas" style="font-size:0.86em;">
+        <li>Agent-building enablement &amp; skilling programs</li>
+        <li>Role-based needs mapping (eng, ops, HR, comms)</li>
+        <li>Catalog publishing, exposure &amp; adoption kits</li>
+        <li>Guardrails &amp; evaluation frameworks</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:6px 10px;">
+      <h4 style="color:#f59e0b; font-size:0.46em;">📊 Measures of Success</h4>
+      <ul class="cat-ideas" style="font-size:0.86em;">
+        <li><strong style="color:#f0f2f8;"># agents created</strong> &amp; published to catalog</li>
+        <li><strong style="color:#f0f2f8;">Weekly active usage</strong> &amp; reuse across teams</li>
+        <li><strong style="color:#f0f2f8;">Time saved</strong> / cycle time improvements</li>
+        <li><strong style="color:#f0f2f8;">Satisfaction (SAT)</strong> from agent consumers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.slides -->
+</div><!-- /.reveal -->
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+  hash: true,
+  slideNumber: 'c/t',
+  width: 1280,
+  height: 720,
+  margin: 0.02,
+  minScale: 0.1,
+  maxScale: 3.0,
+  transition: 'slide',
+  transitionSpeed: 'default',
+  backgroundTransition: 'fade',
+  center: false,
+  controls: true,
+  controlsLayout: 'bottom-right',
+  progress: true,
+  overview: true,
+});
+</script>
+</body>
+</html>
